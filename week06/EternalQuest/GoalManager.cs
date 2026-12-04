@@ -265,7 +265,7 @@ public class GoalManager
 
       if (_goals[goalIndex].IsComplete())
       {
-        // try
+        // try...............................
         // {
         int bonus = _goals[goalIndex].GetBonus();
         Console.WriteLine($"Bonus obtain: {bonus}");
