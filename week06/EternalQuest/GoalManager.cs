@@ -266,12 +266,15 @@ public class GoalManager
 
       _goals[goalIndex].RecordEvent();
 
-      // _score += int.Parse(_goals[goalIndex].GetStringRepresentation().Split('|')[2]);
+
+      _score += int.Parse(_goals[goalIndex].GetPoints());
+
     }
     else
     {
       Console.WriteLine("Invalid goal selection.");
     }
+    ShowScore();
     EnterToContinue();
   }
 
@@ -300,7 +303,7 @@ public class GoalManager
   private void ShowScore()
   {
 
-    Console.WriteLine($"You have {_score} points.\n");
+    Console.WriteLine($"You have {_score.ToString()} points.\n");
 
   }
 

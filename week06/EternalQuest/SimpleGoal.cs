@@ -35,4 +35,15 @@ public class SimpleGoal : Goal
     // 2. SimpleGoal:Run a marathon|Run a marathon xyz|100|false
     return $"SimpleGoal¨¨{base.GetStringRepresentation()}|{_isComplete}";
   }
+
+  public override string GetDetailsString()
+  {
+    //[ ] Run a marathon (Run a full marathon in under 4 hours)
+    string isComplete = " ";
+    if (_isComplete)
+    {
+      isComplete = "X";
+    }
+    return $"[{isComplete}] {base.GetDetailsString()} points";
+  }
 }

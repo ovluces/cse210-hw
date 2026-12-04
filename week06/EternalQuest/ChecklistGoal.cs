@@ -46,6 +46,6 @@ public class ChecklistGoal : Goal
 
   public override string GetDetailsString()
   {
-    return $"{base.GetDetailsString()} each time, Bonus: {_bonus} -- Currently completed: {_amountCompleted}/{_target} | ";
+    return $"[ ] {base.GetDetailsString()} each time, Bonus: {_bonus} -- Currently completed: {_amountCompleted}/{_target} | ";
   }
 }
