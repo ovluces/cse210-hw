@@ -93,7 +93,7 @@ public class GoalManager
         _goals.Add(checklistGoal);
         break;
       case "4":
-        return; // Exit the program
+        return; // Exit this menu
       default:
         Console.WriteLine("Invalid choice. Please try again.");
         break;
@@ -183,7 +183,7 @@ public class GoalManager
       Console.Write($"Loading from file: {fileName}...");
     }
 
-
+    _goals.Clear(); // Clear the current list of goals before loading new ones
     fileName = "../../../" + fileName;
     string folder = AppDomain.CurrentDomain.BaseDirectory;
     string filePath = Path.Combine(folder, fileName);
@@ -200,7 +200,7 @@ public class GoalManager
     for (int i = 1; i < listOfLines.Count; i++)
     {
 
-      Console.WriteLine($"{listOfLines[i]}");
+      // Console.WriteLine($"{listOfLines[i]}");
 
       string[] parts = listOfLines[i].Split("¨¨");
       // Console.WriteLine($"{parts[0]}/{parts[1]}/{parts[2]}");
