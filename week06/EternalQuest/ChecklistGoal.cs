@@ -6,14 +6,14 @@ public class ChecklistGoal : Goal
 
   public ChecklistGoal() : base()
   {
-    Console.Write("How many times does this goal need to be accomplished for bonus points? ");
+    Console.Write("How many times does this goal need to be accomplished for bonus points? (>0) ");
     // _target = int.Parse(Console.ReadLine());
-    _target = int.Parse(base.GetIntNumber());
+    _target = int.Parse(GoalManager.GetIntNumber(1)); //the target can not be 0, so I set the minimum to 1
     Console.Write("What is the bonus for accomplished it that many times? ");
     // _bonus = int.Parse(Console.ReadLine());
-    _bonus = int.Parse(base.GetIntNumber());
+    _bonus = int.Parse(GoalManager.GetIntNumber());
     Console.Write("\nCreating your Checklist Goal...");
-    base.ShowSpinner(1);
+    GoalManager.ShowSpinner(1);
   }
   public ChecklistGoal(string name, string description, string points, int target, int bonus) : base(name, description, points)
   {

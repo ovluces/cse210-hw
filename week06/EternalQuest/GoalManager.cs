@@ -56,7 +56,7 @@ public class GoalManager
 
   }
 
-  public void CreateNewGoal()
+  private void CreateNewGoal()
   {
     string respuesta = "";
 
@@ -100,7 +100,7 @@ public class GoalManager
     }
   }
 
-  public void ListGoals()
+  private void ListGoals()
   {
     Console.Clear();
     Console.WriteLine("·······································································");
@@ -112,21 +112,13 @@ public class GoalManager
       return;
     }
 
-    Console.WriteLine("The goals are:\n");
-    int numberOfGoals = 1; ;
-
-    foreach (Goal goal in _goals)
-    {
-      Console.WriteLine($"{numberOfGoals}. {goal.GetDetailsString()}");
-      numberOfGoals++;
-    }
-    Console.WriteLine(" ");
+    ShowListOfGoals();
     ShowScore();
     EnterToContinue();
 
   }
 
-  public void SaveGoals()
+  private void SaveGoals()
   {
     Console.Clear();
     Console.WriteLine("·······································································");
@@ -150,8 +142,6 @@ public class GoalManager
       Console.Write($"Saving to file: {fileName}...");
     }
 
-    _goals[0].ShowSpinner(1);
-
     fileName = "../../../" + fileName;
 
     string folder = AppDomain.CurrentDomain.BaseDirectory;
@@ -164,8 +154,9 @@ public class GoalManager
         outputFile.WriteLine(goal.GetStringRepresentation());
       }
     }
-    // Console.WriteLine("File saved!");
-    // Console.WriteLine(" ");
+    ShowSpinner(1);
+    Console.WriteLine("File saved!");
+    EnterToContinue();
 
     // estructura del archivo:
     // 1. 0 (score)
@@ -174,7 +165,7 @@ public class GoalManager
     // 4. ChecklistGoal:Run a marathon|Run a marathon xyz|100|5|1|2
   }
 
-  public void LoadGoals()
+  private void LoadGoals()
   {
     Console.Clear();
     Console.WriteLine("·······································································");
@@ -191,6 +182,7 @@ public class GoalManager
     {
       Console.Write($"Loading from file: {fileName}...");
     }
+
 
     fileName = "../../../" + fileName;
     string folder = AppDomain.CurrentDomain.BaseDirectory;
@@ -210,58 +202,109 @@ public class GoalManager
 
       Console.WriteLine($"{listOfLines[i]}");
 
+      string[] parts = listOfLines[i].Split("¨¨");
+      // Console.WriteLine($"{parts[0]}/{parts[1]}/{parts[2]}");
+      string goalType = parts[0];
+
+      //parts[1] = Rest of data, for example: Run a marathon|Run a marathon xyz|100|false
+
+      string[] dataParts = parts[1].Split("|");
+      string shortName = dataParts[0];
+      string description = dataParts[1];
+      string points = dataParts[2];
+
+      switch (goalType) //https://www.w3schools.com/cs/cs_switch.php
+      {
+        case "SimpleGoal":
+          SimpleGoal simpleGoal = new SimpleGoal(shortName, description, points, bool.Parse(dataParts[3]));
+          _goals.Add(simpleGoal);
+          break;
+        case "EternalGoal":
+          EternalGoal eternalGoal = new EternalGoal(shortName, description, points);
+          _goals.Add(eternalGoal);
+          break;
+        case "ChecklistGoal":
+          ChecklistGoal checklistGoal = new ChecklistGoal(shortName, description, points, int.Parse(dataParts[3]), int.Parse(dataParts[4]));
+          _goals.Add(checklistGoal);
+          break;
+        default:
+          Console.WriteLine("Invalid line in the file. Goal type not recognized.");
+          break;
+      }
     }
 
+    ShowSpinner(1);
+    Console.WriteLine("File loaded!");
     EnterToContinue();
 
 
 
   }
 
-  public void RecordEvent()
+  private void RecordEvent()
   {
-    Console.WriteLine("The goals are:");
-    //lista de goals:
+    Console.Clear();
+    Console.WriteLine("·······································································");
+    Console.WriteLine(":                          5. Record Event                            :");
+    Console.WriteLine("·······································································\n");
+
+    if (CheckIfGoalsExist())
+    {
+      return;
+    }
+
+    ShowListOfGoals();
+    Console.Write("Which goal did you accomplish? ");
+
+    int goalIndex = int.Parse(GoalManager.GetIntNumber(1)) - 1;
+
+    if (goalIndex >= 0 && goalIndex < _goals.Count)
+    {
+
+      // ----------- Console.WriteLine($"Congratulations! You have earned {points} points!");
+      // ----------- Console.WriteLine($"You have now {score} points!");
+
+      _goals[goalIndex].RecordEvent();
+
+      // _score += int.Parse(_goals[goalIndex].GetStringRepresentation().Split('|')[2]);
+    }
+    else
+    {
+      Console.WriteLine("Invalid goal selection.");
+    }
+    EnterToContinue();
+  }
+
+  private void ShowListOfGoals()
+  {
+    Console.WriteLine("The goals are:\n");
+    int numberOfGoals = 1; ;
+
     foreach (Goal goal in _goals)
     {
-      Console.WriteLine(goal.GetDetailsString());
+      Console.WriteLine($"{numberOfGoals}. {goal.GetDetailsString()}");
+      numberOfGoals++;
     }
-    Console.Write("Which goal did you accomplish? ");
-    // int goalIndex = int.Parse(Console.ReadLine()) - 1;
-
-    // if (goalIndex >= 0 && goalIndex < _goals.Count)
-    // {
-
-    // ----------- Console.WriteLine($"Congratulations! You have earned {points} points!");
-    // ----------- Console.WriteLine($"You have now {score} points!");
-
-    //   Goal selectedGoal = _goals[goalIndex];
-    //   selectedGoal.RecordEvent();
-    //   _score += int.Parse(selectedGoal.GetStringRepresentation().Split('|')[2]);
-    // }
-    // else
-    // {
-    //   Console.WriteLine("Invalid goal selection.");
-    // }
-    EnterToContinue();
+    Console.WriteLine(" ");
   }
 
-  public void EnterToContinue()
+  private void EnterToContinue()
   {
-    //cosa para ocultar el cursor Console.CursorVisible = false; //https://learn.microsoft.com/en-us/dotnet/api/system.console.cursorvisible?view=net-11.0
+    Console.CursorVisible = false; //https://learn.microsoft.com/en-us/dotnet/api/system.console.cursorvisible?view=net-11.0
     Console.Write("\nPress enter to return to the main menu...");
     Console.ReadLine();
+    Console.CursorVisible = true; //https://learn.microsoft.com/en-us/dotnet/api/system.console.cursorvisible?view=net-11.0
   }
 
 
-  public void ShowScore()
+  private void ShowScore()
   {
 
     Console.WriteLine($"You have {_score} points.\n");
 
   }
 
-  public bool CheckIfGoalsExist()
+  private bool CheckIfGoalsExist()
   {
     if (_goals.Count == 0)
     {
@@ -274,6 +317,40 @@ public class GoalManager
       return false;
     }
 
+  }
+
+  public static void ShowSpinner(int seconds)
+  {
+    //From week 05/Mindfulness/Activity.cs
+    DateTime startTime = DateTime.Now;
+    DateTime endTime = startTime.AddSeconds(seconds);
+
+    List<string> spinText = new List<string> { "|", "/", "-", "\\" };
+    Console.CursorVisible = false; //https://learn.microsoft.com/en-us/dotnet/api/system.console.cursorvisible?view=net-11.0
+    int i = 0;
+    do
+    {
+      // Console.Write($"- {seconds}");
+      Console.Write(spinText[i]);
+      Thread.Sleep(100);
+      Console.Write("\b \b");
+      i++;
+      if (i >= spinText.Count)
+      {
+        i = 0;
+      }
+    } while (DateTime.Now < endTime);
+    Console.CursorVisible = true;
+  }
+
+  public static string GetIntNumber(int min = 0)
+  {
+    int number = -1;
+    while (!int.TryParse(Console.ReadLine(), out number) || number < min)
+    {
+      Console.Write("Invalid input. Please enter a positive integer number: "); //https://stackoverflow.com/questions/4804968/how-can-i-validate-console-input-as-integers
+    }
+    return number.ToString();
   }
 }
 

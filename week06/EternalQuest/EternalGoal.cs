@@ -3,7 +3,7 @@ public class EternalGoal : Goal
   public EternalGoal() : base()
   {
     Console.Write("\nCreating your Eternal Goal...");
-    base.ShowSpinner(1);
+    GoalManager.ShowSpinner(1);
   }
   public EternalGoal(string name, string description, string points) : base(name, description, points)
   {

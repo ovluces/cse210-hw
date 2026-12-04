@@ -6,11 +6,11 @@ public class SimpleGoal : Goal
   {
     _isComplete = false;
     Console.Write("\nCreating your Simple Goal...");
-    base.ShowSpinner(1);
+    GoalManager.ShowSpinner(1);
   }
-  public SimpleGoal(string name, string description, string points) : base(name, description, points)
+  public SimpleGoal(string name, string description, string points, bool isComplete) : base(name, description, points)
   {
-    _isComplete = false;
+    _isComplete = isComplete;
   }
 
   public override void RecordEvent()
