@@ -36,14 +36,16 @@ public class SimpleGoal : Goal
     return $"SimpleGoal¨¨{base.GetStringRepresentation()}|{_isComplete}";
   }
 
-  public override string GetDetailsString()
-  {
-    //[ ] Run a marathon (Run a full marathon in under 4 hours)
-    string isComplete = " ";
-    if (_isComplete)
-    {
-      isComplete = "X";
-    }
-    return $"[{isComplete}] {base.GetDetailsString()} points";
-  }
+  // public override string GetDetailsString()
+  // {
+
+  //[ ] Run a marathon (Run a full marathon in under 4 hours)
+  // string isComplete = " ";
+  // if (_isComplete)
+  // {
+  // isComplete = "X";
+  // }
+  // return $"[{isComplete}] {base.GetDetailsString()} points";
+  // return $"{base.GetDetailsString()}";
+  // }
 }

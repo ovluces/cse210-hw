@@ -12,15 +12,9 @@ public class EternalGoal : Goal
 
   public override void RecordEvent()
   {
-    // if (!_isComplete)
-    // {
-    //   base.RecordEvent();
-    //   _isComplete = true;
-    // }
-    // else
-    // {
-    //   Console.WriteLine("This goal has already been completed.");
-    // }
+
+    base.RecordEvent();
+
   }
   public override bool IsComplete()
   {

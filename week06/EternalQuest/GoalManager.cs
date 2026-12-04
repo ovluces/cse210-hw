@@ -260,15 +260,17 @@ public class GoalManager
 
     if (goalIndex >= 0 && goalIndex < _goals.Count)
     {
-
-      // ----------- Console.WriteLine($"Congratulations! You have earned {points} points!");
-      // ----------- Console.WriteLine($"You have now {score} points!");
-
       _goals[goalIndex].RecordEvent();
-
-
       _score += int.Parse(_goals[goalIndex].GetPoints());
 
+      if (_goals[goalIndex].IsComplete())
+      {
+        // try
+        // {
+        int bonus = _goals[goalIndex].GetBonus();
+        Console.WriteLine($"Bonus obtain: {bonus}");
+        // }
+      }
     }
     else
     {
@@ -311,7 +313,7 @@ public class GoalManager
   {
     if (_goals.Count == 0)
     {
-      Console.WriteLine("There are no goals created yet.\n");
+      Console.WriteLine("There are no goals created or loaded yet.\n");
       EnterToContinue();
       return true;
     }

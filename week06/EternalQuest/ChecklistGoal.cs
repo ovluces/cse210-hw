@@ -21,21 +21,33 @@ public class ChecklistGoal : Goal
     _bonus = bonus;
   }
 
+  public int GetBonus()
+  {
+    return _bonus;
+  }
+
   public override void RecordEvent()
   {
-    // if (!_isComplete)
-    // {
-    //   base.RecordEvent();
-    //   _isComplete = true;
-    // }
-    // else
-    // {
-    //   Console.WriteLine("This goal has already been completed.");
-    // }
+    if (IsComplete())
+    {
+      Console.WriteLine("This goal has already been completed.");
+    }
+    else
+    {
+      base.RecordEvent();
+      _amountCompleted++;
+    }
   }
   public override bool IsComplete()
   {
-    return false;
+    if ((_target != 0) && (_target == _amountCompleted))
+    {
+      return true;
+    }
+    else
+    {
+      return false;
+    }
   }
 
   public override string GetStringRepresentation()
@@ -46,6 +58,12 @@ public class ChecklistGoal : Goal
 
   public override string GetDetailsString()
   {
-    return $"[ ] {base.GetDetailsString()} each time, Bonus: {_bonus} -- Currently completed: {_amountCompleted}/{_target} | ";
+    // string isComplete = " ";
+    // if (IsComplete())
+    // {
+    //   isComplete = "X";
+    // }
+    // return $"[{isComplete}] {base.GetDetailsString()} each time, Bonus: {_bonus} -- Currently completed: {_amountCompleted}/{_target} | ";
+    return $"{base.GetDetailsString()} each time, Bonus: {_bonus} -- Currently completed: {_amountCompleted}/{_target} | ";
   }
 }

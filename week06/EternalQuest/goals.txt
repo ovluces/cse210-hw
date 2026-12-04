@@ -1,5 +1,5 @@
-0
-SimpleGoal¨¨kjf lsdjkflskdjlk1|sd sf|12|False
+12
+SimpleGoal¨¨kjf lsdjkflskdjlk1|sd sf|12|True
 EternalGoal¨¨s asdf |asd fsd|22
 ChecklistGoal¨¨s asd|asd fsdf|333|3|3300|0
 SimpleGoal¨¨otra 1|otas|1000|False

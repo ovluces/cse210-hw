@@ -50,9 +50,15 @@ public class Goal
 
   public virtual string GetDetailsString()
   {
+    string isComplete = " ";
+    if (IsComplete())
+    {
+      isComplete = "X";
+    }
+    return $"[{isComplete}] {_shortName} ({_description}) | {_points} points";
     //[ ] Run a marathon (Run a full marathon in under 4 hours)
     // return $"[ ] {_shortName} ({_description}) | {_points} points";
-    return $"{_shortName} ({_description}) | {_points} points";
+    // return $"{_shortName} ({_description}) | {_points} points";
   }
 
   public virtual string GetStringRepresentation()
