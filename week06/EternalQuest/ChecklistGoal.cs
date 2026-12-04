@@ -1,0 +1,51 @@
+public class ChecklistGoal : Goal
+{
+  private int _amountCompleted = 0;
+  private int _target = 0;
+  private int _bonus = 0;
+
+  public ChecklistGoal() : base()
+  {
+    Console.Write("How many times does this goal need to be accomplished for bonus points? ");
+    // _target = int.Parse(Console.ReadLine());
+    _target = int.Parse(base.GetIntNumber());
+    Console.Write("What is the bonus for accomplished it that many times? ");
+    // _bonus = int.Parse(Console.ReadLine());
+    _bonus = int.Parse(base.GetIntNumber());
+    Console.Write("\nCreating your Checklist Goal...");
+    base.ShowSpinner(1);
+  }
+  public ChecklistGoal(string name, string description, string points, int target, int bonus) : base(name, description, points)
+  {
+    _target = target;
+    _bonus = bonus;
+  }
+
+  public override void RecordEvent()
+  {
+    // if (!_isComplete)
+    // {
+    //   base.RecordEvent();
+    //   _isComplete = true;
+    // }
+    // else
+    // {
+    //   Console.WriteLine("This goal has already been completed.");
+    // }
+  }
+  public override bool IsComplete()
+  {
+    return false;
+  }
+
+  public override string GetStringRepresentation()
+  {
+    // 4.ChecklistGoal:Run a marathon | Run a marathon xyz | 100 | 5 | 1 | 2
+    return $"ChecklistGoal¨¨{base.GetStringRepresentation()}|{_target}|{_bonus}|{_amountCompleted}";
+  }
+
+  public override string GetDetailsString()
+  {
+    return $"{base.GetDetailsString()} each time, Bonus: {_bonus} -- Currently completed: {_amountCompleted}/{_target} | ";
+  }
+}
