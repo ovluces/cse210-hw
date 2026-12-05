@@ -33,14 +33,15 @@ public class Goal
   //   return _description;
   // }
 
-  public virtual string GetPoints()
-  {
-    return _points;
-  }
+  // public virtual string GetPoints()
+  // {
+  //   return _points;
+  // }
 
-  public virtual void RecordEvent()
+  public virtual string RecordEvent()
   {
     Console.WriteLine($"Congratulations! You have earned {_points} points!");
+    return _points;
   }
 
   public virtual bool IsComplete()
@@ -57,17 +58,11 @@ public class Goal
     }
     return $"[{isComplete}] {_shortName} ({_description}) | {_points} points";
     //[ ] Run a marathon (Run a full marathon in under 4 hours)
-    // return $"[ ] {_shortName} ({_description}) | {_points} points";
-    // return $"{_shortName} ({_description}) | {_points} points";
   }
 
   public virtual string GetStringRepresentation()
   {
     return $"{_shortName}|{_description}|{_points}"; ;
   }
-
-
-
-
 
 }

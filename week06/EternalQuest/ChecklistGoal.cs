@@ -26,16 +26,24 @@ public class ChecklistGoal : Goal
     return _bonus;
   }
 
-  public override void RecordEvent()
+  public override string RecordEvent()
   {
     if (IsComplete())
     {
       Console.WriteLine("This goal has already been completed.");
+      return "0";
     }
     else
     {
-      base.RecordEvent();
+      int points = int.Parse(base.RecordEvent());
       _amountCompleted++;
+
+      if (IsComplete())
+      {
+        points += _bonus;
+        Console.Write($"Congratulations! You have earned a bonus of {_bonus} points!\n");
+      }
+      return points.ToString();
     }
   }
   public override bool IsComplete()
@@ -58,23 +66,7 @@ public class ChecklistGoal : Goal
 
   public override string GetDetailsString()
   {
-    // string isComplete = " ";
-    // if (IsComplete())
-    // {
-    //   isComplete = "X";
-    // }
-    // return $"[{isComplete}] {base.GetDetailsString()} each time, Bonus: {_bonus} -- Currently completed: {_amountCompleted}/{_target} | ";
     return $"{base.GetDetailsString()} each time, Bonus: {_bonus} -- Currently completed: {_amountCompleted}/{_target} | ";
   }
 
-  public override string GetPoints()
-  {
-    int points = int.Parse(base.GetPoints());
-    if (IsComplete())
-    {
-      points += _bonus;
-      Console.Write($"\nCongratulations! You have earned a bonus of {_bonus} points!\n");
-    }
-    return points.ToString();
-  }
 }

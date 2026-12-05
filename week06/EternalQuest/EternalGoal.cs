@@ -10,11 +10,9 @@ public class EternalGoal : Goal
 
   }
 
-  public override void RecordEvent()
+  public override string RecordEvent()
   {
-
-    base.RecordEvent();
-
+    return base.RecordEvent();
   }
   public override bool IsComplete()
   {

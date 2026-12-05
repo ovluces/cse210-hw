@@ -75,9 +75,9 @@ public class GoalManager
       Console.WriteLine("   A goal that has multiple steps to complete, when all steps are completed, get extra bonus points.\n");
       Console.WriteLine("4. Return without creating a goal...\n");
       Console.Write("Which type of goal would you like to create? (1-4): ");
-
       respuesta = Console.ReadLine();
     } while (respuesta != "1" && respuesta != "2" && respuesta != "3" && respuesta != "4");
+
     switch (respuesta) //https://www.w3schools.com/cs/cs_switch.php
     {
       case "1":
@@ -243,9 +243,6 @@ public class GoalManager
     ShowSpinner(1);
     Console.WriteLine("File loaded!");
     EnterToContinue();
-
-
-
   }
 
   private void RecordEvent()
@@ -267,8 +264,7 @@ public class GoalManager
 
     if (goalIndex >= 0 && goalIndex < _goals.Count)
     {
-      _goals[goalIndex].RecordEvent();
-      _score += int.Parse(_goals[goalIndex].GetPoints());
+      _score += int.Parse(_goals[goalIndex].RecordEvent());
 
     }
     else
@@ -278,6 +274,8 @@ public class GoalManager
     ShowScore();
     EnterToContinue();
   }
+
+  //functions added...
 
   private void ShowListOfGoals()
   {

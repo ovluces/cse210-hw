@@ -13,16 +13,17 @@ public class SimpleGoal : Goal
     _isComplete = isComplete;
   }
 
-  public override void RecordEvent()
+  public override string RecordEvent()
   {
     if (!_isComplete)
     {
-      base.RecordEvent();
       _isComplete = true;
+      return base.RecordEvent();
     }
     else
     {
       Console.WriteLine("This goal has already been completed.");
+      return "0";
     }
   }
   public override bool IsComplete()
