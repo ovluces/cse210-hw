@@ -1,8 +1,0 @@
-0
-SimpleGoal¨¨kjf lsdjkflskdjlk1|sd sf|12|False
-EternalGoal¨¨s asdf |asd fsd|22
-ChecklistGoal¨¨s asd|asd fsdf|333|33|3300|0
-SimpleGoal¨¨otra 1|otas|1000|False
-ChecklistGoal¨¨otroa 1|digo 3|100|2|1000|0
-EternalGoal¨¨otra eternal|2|2
-SimpleGoal¨¨1 Nuevo en Oficina|Descripcion de nuevo en oficina|50|False

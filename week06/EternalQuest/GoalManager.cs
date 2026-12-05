@@ -190,6 +190,13 @@ public class GoalManager
 
     List<string> listOfLines = new List<string>();
     string[] lines = System.IO.File.ReadAllLines(filePath);
+    if (lines.Length == 0)
+    {
+      Console.WriteLine("\nThe file is empty. No goals to load.");
+      EnterToContinue();
+      return;
+    }
+
     foreach (string line in lines)
     {
       // Console.WriteLine($"line: {line}");
@@ -263,14 +270,6 @@ public class GoalManager
       _goals[goalIndex].RecordEvent();
       _score += int.Parse(_goals[goalIndex].GetPoints());
 
-      if (_goals[goalIndex].IsComplete())
-      {
-        // try...............................
-        // {
-        int bonus = _goals[goalIndex].GetBonus();
-        Console.WriteLine($"Bonus obtain: {bonus}");
-        // }
-      }
     }
     else
     {

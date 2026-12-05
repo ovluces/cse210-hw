@@ -66,4 +66,15 @@ public class ChecklistGoal : Goal
     // return $"[{isComplete}] {base.GetDetailsString()} each time, Bonus: {_bonus} -- Currently completed: {_amountCompleted}/{_target} | ";
     return $"{base.GetDetailsString()} each time, Bonus: {_bonus} -- Currently completed: {_amountCompleted}/{_target} | ";
   }
+
+  public override string GetPoints()
+  {
+    int points = int.Parse(base.GetPoints());
+    if (IsComplete())
+    {
+      points += _bonus;
+      Console.Write($"\nCongratulations! You have earned a bonus of {_bonus} points!\n");
+    }
+    return points.ToString();
+  }
 }

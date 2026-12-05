@@ -33,7 +33,7 @@ public class Goal
   //   return _description;
   // }
 
-  public string GetPoints()
+  public virtual string GetPoints()
   {
     return _points;
   }
