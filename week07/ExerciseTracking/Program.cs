@@ -48,7 +48,7 @@ class Program
 
         Console.WriteLine("Ej. 08 Dic 2026 swimming (100 min): Distance X km, Speed: 20 kph, Pace: X min per km");
         Console.WriteLine($"--. {swimmingActivity.GetSummary()}\n");
-        //Falta  formateo
+        //Falta  formateo, Put each of these activities in the same list. Then iterate through this list and call the GetSummary method on each item and display the results.
 
     }
 }
