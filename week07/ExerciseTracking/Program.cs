@@ -27,8 +27,15 @@ class Program
         //     Use method overriding for the calculation methods.
         //     Follow the principles of encapsulation, making sure each member variable is private.
 
+        RunningActivity runningActivity = new RunningActivity("03 Nov 2022", 30, 4.8);
 
+        Console.WriteLine("Ej. 03 Nov 2022 Running(30 min): Distance 4.8 km, Speed: 9.7 kph, Pace: 6.25 min per km");
+        Console.WriteLine($"--. {runningActivity.GetSummary()}");
 
+        RunningActivity runningActivity2 = new RunningActivity("07 Dic 2026", 50, 120);
+
+        Console.WriteLine("Ej. 07 Dic 2026 Running(50 min): Distance 120 km, Speed: x kph, Pace: x min per km");
+        Console.WriteLine($"--. {runningActivity2.GetSummary()}");
 
 
     }

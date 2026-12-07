@@ -1,16 +1,18 @@
 public class RunningActivity : Activity
 {
-    private int _distance;
+    private double _distance;
 
-    public RunningActivity(string date, int length, int distance) : base(date, length)
+    public RunningActivity(string date, int length, double distance) : base(date, length)
     {
         _distance = distance;
     }
 
     public override string GetSummary()
     {
-
-        return "";
+        //     A summary in the form of:
+        //         03 Nov 2022 Running(30 min) - Distance 3.0 miles, Speed 6.0 mph, Pace: 10.0 min per mile
+        //         03 Nov 2022 Running(30 min): Distance 4.8 km, Speed: 9.7 kph, Pace: 6.25 min per km 
+        return $"{base.GetDate()} Running {base.GetSummary()}";
     }
 
     public override double GetDistance()
