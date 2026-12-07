@@ -9,26 +9,29 @@ public class SwimmingActivity : Activity
 
     public override string GetSummary()
     {
-        return "";
+        //     A summary in the form of:
+        //         03 Nov 2022 Running(30 min) - Distance 3.0 miles, Speed 6.0 mph, Pace: 10.0 min per mile
+        //         03 Nov 2022 Running(30 min): Distance 4.8 km, Speed: 9.7 kph, Pace: 6.25 min per km 
+        return $"{base.GetDate()} Swimming {base.GetSummary()}";
     }
 
     public override double GetDistance()
     {
         //     Distance(km) = swimming laps *50 / 1000
         //     Distance(miles) = swimming laps *50 / 1000 * 0.62        
-        return 0;
+        return _numberOfLaps * 50 / 1000;
     }
     public override double GetSpeed()
     {
         //     Speed(mph or kph) = (distance / minutes) * 60
-        //     Speed = 60 / pace        
-        return 0;
+        //     Speed = 60 / pace
+        return (GetDistance() / base.GetLength()) * 60;
     }
     public override double GetPace()
     {
         //     Pace(min per mile or min per km)= minutes / distance
         //     Pace = 60 / speed        
-        return 0;
+        return base.GetLength() / GetDistance();
     }
 
 }

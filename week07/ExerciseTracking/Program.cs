@@ -1,11 +1,12 @@
 using System;
+using System.Diagnostics.Contracts;
 
 class Program
 {
     static void Main(string[] args)
     {
 
-        Console.WriteLine("Hello World! This is the ExerciseTracking Project.");
+        Console.WriteLine("Hello World! This is the ExerciseTracking Project.\n");
 
         // For each activity, they do not want to store this information, but they would like to be able to get following information(by calculation if it is not stored directly):
 
@@ -29,14 +30,20 @@ class Program
 
         RunningActivity runningActivity = new RunningActivity("03 Nov 2022", 30, 4.8);
 
-        Console.WriteLine("Ej. 03 Nov 2022 Running(30 min): Distance 4.8 km, Speed: 9.7 kph, Pace: 6.25 min per km");
-        Console.WriteLine($"--. {runningActivity.GetSummary()}");
+        Console.WriteLine("Ej. 03 Nov 2022 Running (30 min): Distance 4.8 km, Speed: 9.7 kph, Pace: 6.25 min per km");
+        Console.WriteLine($"--. {runningActivity.GetSummary()}\n");
 
         RunningActivity runningActivity2 = new RunningActivity("07 Dic 2026", 50, 120);
 
-        Console.WriteLine("Ej. 07 Dic 2026 Running(50 min): Distance 120 km, Speed: x kph, Pace: x min per km");
-        Console.WriteLine($"--. {runningActivity2.GetSummary()}");
+        Console.WriteLine("Ej. 07 Dic 2026 Running (50 min): Distance 120 km, Speed: 144 kph, Pace: 0.416666667 min per km");
+        Console.WriteLine($"--. {runningActivity2.GetSummary()}\n");
 
+        CyclingActivity cyclingActivity = new CyclingActivity("08 Dic 2026", 100, 20);
+
+        Console.WriteLine("Ej. 08 Dic 2026 Cycling (100 min): Distance X km, Speed: 20 kph, Pace: X min per km");
+        Console.WriteLine($"--. {cyclingActivity.GetSummary()}\n");
+
+        //Falta la swiming.. y formateo
 
     }
 }
