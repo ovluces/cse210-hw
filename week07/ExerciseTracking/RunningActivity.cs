@@ -9,9 +9,7 @@ public class RunningActivity : Activity
 
     public override string GetSummary()
     {
-        //     A summary in the form of:
-        //         03 Nov 2022 Running(30 min) - Distance 3.0 miles, Speed 6.0 mph, Pace: 10.0 min per mile
-        //         03 Nov 2022 Running(30 min): Distance 4.8 km, Speed: 9.7 kph, Pace: 6.25 min per km        
+
         return "";
     }
 
