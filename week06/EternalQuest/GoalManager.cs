@@ -183,66 +183,79 @@ public class GoalManager
       Console.Write($"Loading from file: {fileName}...");
     }
 
-    _goals.Clear(); // Clear the current list of goals before loading new ones
+
     fileName = "../../../" + fileName;
     string folder = AppDomain.CurrentDomain.BaseDirectory;
     string filePath = Path.Combine(folder, fileName);
 
-    List<string> listOfLines = new List<string>();
-    string[] lines = System.IO.File.ReadAllLines(filePath);
-    if (lines.Length == 0)
+    // https://learn.microsoft.com/en-us/dotnet/api/system.io.file.exists?view=net-11.0
+
+    if (File.Exists(filePath))
     {
-      Console.WriteLine("\nThe file is empty. No goals to load.");
-      EnterToContinue();
-      return;
-    }
-
-    foreach (string line in lines)
-    {
-      // Console.WriteLine($"line: {line}");
-      listOfLines.Add(line);
-    }
-    _score = int.Parse(listOfLines[0]);
-
-    for (int i = 1; i < listOfLines.Count; i++)
-    {
-
-      // Console.WriteLine($"{listOfLines[i]}");
-
-      string[] parts = listOfLines[i].Split("¨¨");
-      // Console.WriteLine($"{parts[0]}/{parts[1]}/{parts[2]}");
-      string goalType = parts[0];
-
-      //parts[1] = Rest of data, for example: Run a marathon|Run a marathon xyz|100|false
-
-      string[] dataParts = parts[1].Split("|");
-      string shortName = dataParts[0];
-      string description = dataParts[1];
-      string points = dataParts[2];
-
-      switch (goalType) //https://www.w3schools.com/cs/cs_switch.php
+      string[] lines = System.IO.File.ReadAllLines(filePath);
+      if (lines.Length == 0)
       {
-        case "SimpleGoal":
-          SimpleGoal simpleGoal = new SimpleGoal(shortName, description, points, bool.Parse(dataParts[3]));
-          _goals.Add(simpleGoal);
-          break;
-        case "EternalGoal":
-          EternalGoal eternalGoal = new EternalGoal(shortName, description, points);
-          _goals.Add(eternalGoal);
-          break;
-        case "ChecklistGoal":
-          ChecklistGoal checklistGoal = new ChecklistGoal(shortName, description, points, int.Parse(dataParts[3]), int.Parse(dataParts[4]));
-          _goals.Add(checklistGoal);
-          break;
-        default:
-          Console.WriteLine("Invalid line in the file. Goal type not recognized.");
-          break;
+        Console.WriteLine("\nThe file is empty. No goals to load.");
+        EnterToContinue();
+        return;
       }
+
+      _goals.Clear(); // Clear the current list of goals before loading new ones
+      List<string> listOfLines = new List<string>();
+
+      foreach (string line in lines)
+      {
+        // Console.WriteLine($"line: {line}");
+        listOfLines.Add(line);
+      }
+      _score = int.Parse(listOfLines[0]);
+
+      for (int i = 1; i < listOfLines.Count; i++)
+      {
+
+        // Console.WriteLine($"{listOfLines[i]}");
+
+        string[] parts = listOfLines[i].Split("¨¨");
+        // Console.WriteLine($"{parts[0]}/{parts[1]}/{parts[2]}");
+        string goalType = parts[0];
+
+        //parts[1] = Rest of data, for example: Run a marathon|Run a marathon xyz|100|false
+
+        string[] dataParts = parts[1].Split("|");
+        string shortName = dataParts[0];
+        string description = dataParts[1];
+        string points = dataParts[2];
+
+        switch (goalType) //https://www.w3schools.com/cs/cs_switch.php
+        {
+          case "SimpleGoal":
+            SimpleGoal simpleGoal = new SimpleGoal(shortName, description, points, bool.Parse(dataParts[3]));
+            _goals.Add(simpleGoal);
+            break;
+          case "EternalGoal":
+            EternalGoal eternalGoal = new EternalGoal(shortName, description, points);
+            _goals.Add(eternalGoal);
+            break;
+          case "ChecklistGoal":
+            ChecklistGoal checklistGoal = new ChecklistGoal(shortName, description, points, int.Parse(dataParts[3]), int.Parse(dataParts[4]), int.Parse(dataParts[5]));
+            _goals.Add(checklistGoal);
+            break;
+          default:
+            Console.WriteLine("Invalid line in the file. Goal type not recognized.");
+            break;
+        }
+      }
+
+      ShowSpinner(1);
+      Console.WriteLine("File loaded!");
+      EnterToContinue();
+    }
+    else
+    {
+      Console.WriteLine("\nThe file do not exists!. No goals to load.");
+      EnterToContinue();
     }
 
-    ShowSpinner(1);
-    Console.WriteLine("File loaded!");
-    EnterToContinue();
   }
 
   private void RecordEvent()

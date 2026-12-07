@@ -15,8 +15,9 @@ public class ChecklistGoal : Goal
     Console.Write("\nCreating your Checklist Goal...");
     GoalManager.ShowSpinner(1);
   }
-  public ChecklistGoal(string name, string description, string points, int target, int bonus) : base(name, description, points)
+  public ChecklistGoal(string name, string description, string points, int target, int bonus, int amountCompleted) : base(name, description, points)
   {
+    _amountCompleted = amountCompleted;
     _target = target;
     _bonus = bonus;
   }
