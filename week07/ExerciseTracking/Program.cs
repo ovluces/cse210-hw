@@ -43,7 +43,12 @@ class Program
         Console.WriteLine("Ej. 08 Dic 2026 Cycling (100 min): Distance X km, Speed: 20 kph, Pace: X min per km");
         Console.WriteLine($"--. {cyclingActivity.GetSummary()}\n");
 
-        //Falta la swiming.. y formateo
+
+        SwimmingActivity swimmingActivity = new SwimmingActivity("08 Dic 2026", 100, 20);
+
+        Console.WriteLine("Ej. 08 Dic 2026 swimming (100 min): Distance X km, Speed: 20 kph, Pace: X min per km");
+        Console.WriteLine($"--. {swimmingActivity.GetSummary()}\n");
+        //Falta  formateo
 
     }
 }
