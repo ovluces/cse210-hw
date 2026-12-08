@@ -12,14 +12,14 @@ public class CyclingActivity : Activity
         //     A summary in the form of:
         //         03 Nov 2022 Running(30 min) - Distance 3.0 miles, Speed 6.0 mph, Pace: 10.0 min per mile
         //         03 Nov 2022 Running(30 min): Distance 4.8 km, Speed: 9.7 kph, Pace: 6.25 min per km 
-        return $"{base.GetDate()} Cycling {base.GetSummary()}";
+        return $"{base.GetDate()} Cycling  {base.GetSummary()}";
     }
 
     public override double GetDistance()
     {
         //     Distance(km) = swimming laps *50 / 1000
         //     Distance(miles) = swimming laps *50 / 1000 * 0.62        
-        return (GetSpeed() * 60) / GetLength();
+        return (GetSpeed() * GetLength() / 60);
     }
     public override double GetSpeed()
     {
