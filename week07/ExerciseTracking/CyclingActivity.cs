@@ -7,13 +7,17 @@ public class CyclingActivity : Activity
         _speed = speed;
     }
 
-    public override string GetSummary()
+    public override string GetActivityName()
     {
-        //     A summary in the form of:
-        //         03 Nov 2022 Running(30 min) - Distance 3.0 miles, Speed 6.0 mph, Pace: 10.0 min per mile
-        //         03 Nov 2022 Running(30 min): Distance 4.8 km, Speed: 9.7 kph, Pace: 6.25 min per km 
-        return $"{base.GetDate()} Cycling  {base.GetSummary()}";
+        return "Cycling";
     }
+    // public string GetSummary()
+    // {
+    //     //     A summary in the form of:
+    //     //         03 Nov 2022 Running(30 min) - Distance 3.0 miles, Speed 6.0 mph, Pace: 10.0 min per mile
+    //     //         03 Nov 2022 Running(30 min): Distance 4.8 km, Speed: 9.7 kph, Pace: 6.25 min per km 
+    //     return $"{base.GetDate()} Cycling  ({base.GetLength()} min): Distance {GetDistance():F2} km, Speed: {GetSpeed():F2} kph, Pace: {GetPace():F2} min per km";
+    // }
 
     public override double GetDistance()
     {
