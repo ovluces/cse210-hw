@@ -6,12 +6,11 @@ class Program
     static void Main(string[] args)
     {
         Console.Clear();
-        Console.WriteLine("·······································································");
-        Console.WriteLine(":                     ExerciseTracking Project                        :");
-        Console.WriteLine("·······································································\n");
+        Console.WriteLine("···························································································");
+        Console.WriteLine(":                                 ExerciseTracking Project                                :");
+        Console.WriteLine("···························································································\n");
 
         List<Activity> activities = new List<Activity>();
-
         RunningActivity runningActivity = new RunningActivity("03 Nov 2022", 15, 3.8);
         CyclingActivity cyclingActivity = new CyclingActivity("08 Dic 2026", 30, 10);
         SwimmingActivity swimmingActivity = new SwimmingActivity("08 Dic 2026", 30, 40);
@@ -26,7 +25,7 @@ class Program
         {
             Console.WriteLine($"-- {activity.GetSummary()}");
         }
-        Console.WriteLine("\n·······································································\n");
+        Console.WriteLine("\n···························································································\n");
 
     }
 }
